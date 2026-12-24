@@ -29,3 +29,7 @@ dev = [
 eval = [
     "deepeval>=4.3.7",
 ]
+
+[tool.deptry.per_rule_ignores]
+DEP002 = ["uvicorn"]
+DEP004 = ["deepeval"]
