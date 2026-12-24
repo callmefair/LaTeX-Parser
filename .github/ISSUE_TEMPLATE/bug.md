@@ -2,7 +2,7 @@
 name: 버그 제보
 about: 문제를 재현하고 기대 동작을 정리합니다.
 title: "fix: "
-labels: ""
+labels: "버그"
 assignees: ""
 ---
 

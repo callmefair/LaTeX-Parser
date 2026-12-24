@@ -1,8 +1,8 @@
 ---
-name: 조사·실험·논의
+name: 실험
 about: 결정할 질문과 조사·실험 결과를 기록합니다.
 title: ""
-labels: ""
+labels: "실험"
 assignees: ""
 ---
 
