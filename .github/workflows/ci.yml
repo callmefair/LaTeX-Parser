@@ -9,8 +9,8 @@ on:
       - main
 
 jobs:
-  check:
-    runs-on: windows-latest
+  lint:
+    runs-on: ubuntu-latest
     steps:
       - name: 코드 받기
         uses: actions/checkout@v4
@@ -20,5 +20,14 @@ jobs:
         run: uv sync
       - name: 린트
         run: uv run ruff check .
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 코드 받기
+        uses: actions/checkout@v4
+      - name: uv 설치
+        uses: astral-sh/setup-uv@v5
+      - name: 의존성 설치
+        run: uv sync
       - name: 테스트
-        run: uv run pytest
+        run: uv run pytest -m "not api and not db"

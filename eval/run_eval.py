@@ -2,17 +2,18 @@
 # 실시간?
 
 import json
-from src.graph import build_graph
-from eval.metrics.rest_metric import ff_metric, cp_metric, cr_metric
-from eval.metrics.geval_metric import se_metric, ar_metric, ne_metric
-from langchain_core.messages import ToolMessage
+import re
+import time
+
 import langfeather
-
-from deepeval.test_case import LLMTestCase
 from deepeval import evaluate
-
-import re, time
+from deepeval.test_case import LLMTestCase
+from langchain_core.messages import ToolMessage
 from langchain_google_genai.chat_models import ChatGoogleGenerativeAIError
+
+from eval.metrics.geval_metric import ar_metric, ne_metric, se_metric
+from eval.metrics.rest_metric import ff_metric  # cp_metric, cr_metric
+from src.graph import build_graph
 
 with open('./eval/datasets/general_QA.json', 'r', encoding='utf-8') as file:
     general_questions = json.load(file)
@@ -47,7 +48,7 @@ def evaluate_with_retry(test_cases, metrics, max_attempts=3):
     for attempt in range(max_attempts):
         try:
             return evaluate(test_cases=test_cases, metrics=metrics)
-        except Exception as e:
+        except Exception as e: # noqa: BLE001 - 미확인 에러가 나왔더라도 일단 나머지 평가라도 진행
             if attempt == max_attempts - 1:
                 print(f"  [그룹 평가 실패, 건너뜀] {type(e).__name__}: {e}")
                 return None
@@ -86,7 +87,7 @@ for idx, case in enumerate(total_questions):
                 config={"configurable": {"thread_id": f"eval-{idx}"}}, 
                 max_attempts=3
             )
-        except Exception as e:
+        except Exception as e: # noqa: BLE001 - 미확인 에러가 나왔더라도 일단 나머지 평가라도 진행
             print(f"[{idx}] FAILED: {e}")
             failed.append(idx)
         else:
@@ -128,7 +129,7 @@ for idx, case in enumerate(total_questions):
 
             collected.append((test_case, metric_list))
             
-    except Exception as e:
+    except Exception as e: # noqa: BLE001 - 미확인 에러가 나왔더라도 일단 나머지 평가라도 진행
         print(f"[{idx}] FAILED: {e}")
         failed.append(idx)
 
@@ -150,7 +151,7 @@ for tc, metrics in collected:
             m.measure(tc)
             print(m.__class__.__name__, m.score)
             print(m.reason)
-        except Exception as e:
+        except Exception as e: # noqa: BLE001 - 미확인 에러가 나왔더라도 일단 나머지 평가라도 진행
             print(f"  [지표 실패] {type(e).__name__}: {e}")
         print("---")
 

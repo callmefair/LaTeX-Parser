@@ -1,20 +1,30 @@
 import json
 from contextlib import asynccontextmanager
 
+import langfeather
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
-import langfeather
-
-from src.schemas import QueryRequest, QueryResponse, WikiRequest
-from src.graph import build_graph
-
-from fastapi.staticfiles import StaticFiles
 from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
+
 from src import tokenizer
-from src.wiki import (WikiError, NotWikipediaURL, WikiPageNotFound, NoFormulaFound, WikiFetchFailed)
-from src.wiki import get_title, get_latex
-from src.tokenizer import (TokenizerError, TokenizeUnavailable)
-from src.tokenizer import RAW_FORMULAS, WIKI_SECTIONS
+from src.graph import build_graph
+from src.schemas import QueryRequest, WikiRequest
+from src.tokenizer import (
+    RAW_FORMULAS,
+    WIKI_SECTIONS,
+    TokenizerError,
+    TokenizeUnavailable,
+)
+from src.wiki import (
+    NoFormulaFound,
+    NotWikipediaURL,
+    WikiError,
+    WikiFetchFailed,
+    WikiPageNotFound,
+    get_latex,
+    get_title,
+)
 
 load_dotenv()
 
@@ -80,7 +90,7 @@ async def query(req: QueryRequest):
                     retrieve_output = data.get("retrieve")
                     if retrieve_output and retrieve_output.get("sources"):
                         sources = retrieve_output["sources"]
-        except Exception as e:
+        except Exception as e: # noqa: BLE001 - TODO: 내부 에러 정보가 외부에 공개
             yield f"\n\n[오류: {e}]"
         yield SOURCES_MARKER + json.dumps(sources, ensure_ascii=False)
 
@@ -109,7 +119,7 @@ def handle_wiki_error(request, exc: WikiError):
     )
 
 @app.exception_handler(TokenizerError)
-def handle_wiki_error(_, exc: TokenizerError):
+def handle_tokenizer_error(_, exc: TokenizerError):
     return JSONResponse(
         status_code=STATUS.get(type(exc), 500),
         content={"detail": str(exc)},

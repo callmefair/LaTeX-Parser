@@ -1,13 +1,21 @@
-from glob import glob
-from langchain_community.document_loaders import TextLoader
-from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_google_genai import GoogleGenerativeAIEmbeddings
-from langchain_chroma import Chroma
-
-from src.config import GOOGLE_API_KEY, EMBEDDING_MODEL, CHROMA_DIR, MD_GLOB, CHUNK_SIZE, CHUNK_OVERLAP
-
+import os
+import shutil
 import time
-import shutil, os
+from glob import glob
+
+from langchain_chroma import Chroma
+from langchain_community.document_loaders import TextLoader
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+from src.config import (
+    CHROMA_DIR,
+    CHUNK_OVERLAP,
+    CHUNK_SIZE,
+    EMBEDDING_MODEL,
+    GOOGLE_API_KEY,
+    MD_GLOB,
+)
 
 if os.path.exists(CHROMA_DIR):
     shutil.rmtree(CHROMA_DIR)

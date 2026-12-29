@@ -33,3 +33,12 @@ eval = [
 [tool.deptry.per_rule_ignores]
 DEP002 = ["uvicorn"]
 DEP004 = ["deepeval"]
+
+[tool.ruff.lint]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+markers = [
+    "api: 외부 서비스가 필요한 테스트. 나중에 mock 할지도",
+    "db: chroma_db가 필요한 테스트. 나중에 mock 할지도"
+]

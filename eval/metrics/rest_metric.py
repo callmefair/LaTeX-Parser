@@ -1,4 +1,8 @@
-from deepeval.metrics import FaithfulnessMetric, ContextualPrecisionMetric, ContextualRelevancyMetric
+from deepeval.metrics import (
+    ContextualPrecisionMetric,
+    ContextualRelevancyMetric,
+    FaithfulnessMetric,
+)
 
 from eval.metrics.judge_model import judge_llm
 

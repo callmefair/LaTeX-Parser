@@ -1,7 +1,9 @@
-from src.config import MD_GLOB
+import re
 from glob import glob
 from pathlib import Path
-import re
+
+from src.config import MD_GLOB
+
 
 class TokenizerError(Exception): pass
 
@@ -88,7 +90,7 @@ def merge_scripts(attached):
 
 """
 4. 투명 명령어 처리 (TRANSPARENT 집합)
-   \overline, \left, \right, \, \; 같은 것은 토큰으로 잡지 않고,
+   \\overline, \\left, \right, \\, \\; 같은 것은 토큰으로 잡지 않고,
    인자 '안쪽'으로 재귀해 들어가서 내부만 토큰화.
 
 """
@@ -174,7 +176,7 @@ def build(splitted, start_term=0, start_token=0):
 def tokenize(latex: str, start_term=0, start_token=0) -> dict:
     try:
         return build(split_terms(merge_scripts(attach_args(lexer(latex)))), start_term, start_token)
-    except Exception as err:
+    except Exception as err: # 이렇게 바로 아래 줄에 있을 때는 ruff 안 걸리나봐
         raise TokenizeUnavailable(latex) from err
 
 def load_formulas() -> dict:
@@ -209,7 +211,7 @@ def tokenize_sections(sections) -> dict:
             raws.append(raw)
             try:
                 tkf = tokenize(raw, start_term=current_term, start_token=current_token)
-            except Exception:
+            except TokenizeUnavailable:
                 annotated.append(raw)
                 continue
             annotated.append(tkf['annotated'])

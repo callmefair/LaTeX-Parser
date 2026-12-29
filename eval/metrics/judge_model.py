@@ -1,5 +1,6 @@
 from deepeval.models import AnthropicModel
-from src.config import ANTHROPIC_MODEL, ANTHROPIC_API_KEY
+
+from src.config import ANTHROPIC_API_KEY, ANTHROPIC_MODEL
 
 judge_llm = AnthropicModel(
     model=ANTHROPIC_MODEL,

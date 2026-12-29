@@ -1,13 +1,12 @@
+from langchain_core.messages import ToolMessage
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_google_genai import ChatGoogleGenerativeAI
- 
-from src.config import GOOGLE_MODEL, GOOGLE_API_KEY
-from src.retriever import get_retriever
-from src.tools import TOOLS
-from langchain_core.messages import ToolMessage
-from src.prompt import SYMBOL_PROMPT, GENERAL_PROMPT
 
+from src.config import GOOGLE_API_KEY, GOOGLE_MODEL
+from src.prompt import GENERAL_PROMPT, SYMBOL_PROMPT
+from src.retriever import get_retriever
 from src.tokenizer import WIKI_SECTIONS, find_symbol_lines
+from src.tools import TOOLS
 
 retriever = get_retriever()
 

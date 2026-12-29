@@ -1,6 +1,8 @@
-from urllib.parse import urlparse, unquote
-import requests
 import re
+from urllib.parse import unquote, urlparse
+
+import requests
+
 
 class WikiError(Exception): pass
 
@@ -121,6 +123,6 @@ if __name__ == "__main__":
  
         except WikiError as e:
             print(f"  {type(e).__name__}: {e}")
-        except Exception as e:
+        except Exception as e: # noqa: BLE001 - 테스트용 미확인 에러 탐지
             print(f"  [예상 못 한 예외] {type(e).__name__}: {e}")
         print()

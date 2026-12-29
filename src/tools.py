@@ -1,5 +1,6 @@
-from langchain_core.tools import tool
 from langchain_community.document_loaders import WikipediaLoader
+from langchain_core.tools import tool
+
 
 @tool
 def wiki_search(query: str) -> str:
@@ -10,7 +11,7 @@ def wiki_search(query: str) -> str:
         loader = WikipediaLoader(query=query, lang="en", load_max_docs=3)
         docs = loader.load()
         return "\n\n".join(doc.page_content for doc in docs)
-    except Exception as e:
+    except Exception as e: # noqa: BLE001 - 일단 어떤 에러 났다기보다 LLM에게 툴이 실패했다고 문자열 줘야 하니까
         return f"위키피디아 검색 실패: {e}. 검색 없이 아는 범위에서 답하거나, 실패했다고 사용자에게 알려라."
 
 TOOLS = [wiki_search]
