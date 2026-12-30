@@ -1,6 +1,8 @@
-from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_chroma import Chroma
-from src.config import GOOGLE_API_KEY, EMBEDDING_MODEL, CHROMA_DIR, RETRIEVER_K
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
+
+from src.config import CHROMA_DIR, EMBEDDING_MODEL, GOOGLE_API_KEY, RETRIEVER_K
+
 
 def get_retriever():
     embeddings = GoogleGenerativeAIEmbeddings(
