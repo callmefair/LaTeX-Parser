@@ -1,32 +1,27 @@
 # 선행 조건: md 파일이 바뀔 때마다 uv run python -m scripts.ingest 실행
 import pytest
 
-from src.config import RETRIEVER_K
-from src.retriever import get_retriever
-
 
 @pytest.mark.db
 def test_retriever_k_docs():
+    from src.config import RETRIEVER_K
+    from src.retriever import get_retriever
     docs = get_retriever().invoke("Central Limit Theorem")
     assert len(docs) == RETRIEVER_K
     print("앞 200글자: ", docs[0].page_content[:200])
     assert "source" in docs[0].metadata
 
-from src.node import retrieve
-
-
 @pytest.mark.api
 def test_node_to_retrieve():
+    from src.node import retrieve
     out = retrieve({"question": "Central Limit Theorem이 뭐야?"})
     print("출처: ", out["sources"])
     print("앞 200글자: ", out["documents"][:200])
     # retrieve 함수의 return에 있는 것을 확인하면 돼
 
-from src.node import generate
-
-
 @pytest.mark.api
 def test_generate_no_tools():
+    from src.node import generate, retrieve
     out = retrieve({"question": "Central Limit Theorem이 뭐야?"})
     result = generate({
         "documents": out["documents"],
@@ -42,6 +37,7 @@ def test_generate_no_tools():
 
 @pytest.mark.api
 def test_generate_use_tools():
+    from src.node import generate
     result = generate({
         "documents": "관련 문서 없음",
         "messages": [("human", "Banach-Tarski paradox가 뭐야?")],
@@ -49,17 +45,16 @@ def test_generate_use_tools():
     assert result["messages"][0].tool_calls[0]["name"] == "wiki_search"
     # tool_calls 결과 기대
 
-from src.graph import build_graph
-
-
 @pytest.mark.api
 def test_visualize():
+    from src.graph import build_graph
     g = build_graph()
     print(g.get_graph().draw_mermaid())
     print("결과를 복사해서 옵시디언 mermaid 코드 블럭에 넣으시오.")
 
 @pytest.mark.api
 def test_graph_works():
+    from src.graph import build_graph
     g = build_graph()
     out = g.invoke(
         {"symbol": "", "context": "", "page_title": "", "question": "CLT가 뭐야?"},
